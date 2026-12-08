@@ -41,12 +41,12 @@ RESET = "\033[0m"
 # ═══════════════════════════════════════════════════════════════
 #  JIHAD CONFIG & FALLBACKS (BD + IND)
 # ═══════════════════════════════════════════════════════════════
-TARGET_COUNT = 12
-THREADS_COUNT = 12
-REGISTER_INTERVAL = 1.15
+TARGET_COUNT = 4
+THREADS_COUNT = 4
+REGISTER_INTERVAL = 0.15
 DEFAULT_REGION = "BD"
-NAME_PREFIX = "SABBIR"
-PASSWORD_PREFIX = "ZX_PASS_"
+NAME_PREFIX = "ZX"
+PASSWORD_PREFIX = "JIHAD_PASS_"
 VERBOSE = False
 
 FALLBACK_API_BASE = "https://100067.connect.garena.com"
@@ -489,26 +489,31 @@ _ZX_SUPERSCRIPT = {
 }
 
 _ZX_UNIQUE_STYLES = [
-    "SABBIR",
-    "arful",
-    "sabbir",
-    "arif",
-    "ARIFUL",
-    "ARIF",
+    "ƵӾ・",
+    "乙乂乡",
+    "ᏃᎲ么",
+    "乙ﾒシ",
+    "Ƶﾒ々",
+    "Ꮓ乂ツ",
+    "乙Ӿ气",
+    "Ƶ乂尺",
+    "Ꮓﾒ٭",
+    "乙Ꮂ么",
 ]
 
 
 def _make_name(prefix=NAME_PREFIX, ascii_fallback: bool = False) -> str:
     if ascii_fallback:
         combo = "".join(random.choices(string.ascii_uppercase + string.digits, k=5))
-        return f"SABBIR_{combo}"
+        return f"ZX_{combo}"
     style = random.choice(_ZX_UNIQUE_STYLES)
     digits = "".join(random.choices(string.digits, k=6))
     sup_digits = "".join(_ZX_SUPERSCRIPT[d] for d in digits)
     return f"{style}{sup_digits}"
 
 
-def _make_password() -> str:    s = "".join(random.choice(string.ascii_letters + string.digits) for _ in range(10))
+def _make_password() -> str:
+    s = "".join(random.choice(string.ascii_letters + string.digits) for _ in range(10))
     return f"{PASSWORD_PREFIX}{s}"
 
 

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# JIHAD BR Engine — GIN Check (CMD 1079) + Player Info Tracker + Target Fire Helper
+# SABBIR BR Engine — GIN Check (CMD 1079) + Player Info Tracker + Target Fire Helper
 
 import math
 import os
