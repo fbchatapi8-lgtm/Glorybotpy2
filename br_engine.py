@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # ===================================================================
-#  JIHAD BR RANK GLORY BOT (Create  Invite  Accept  PK  In-Game)
+#  SABBIR BR RANK GLORY BOT (Create  Invite  Accept  PK  In-Game)
 # ===================================================================
 import sys, asyncio, httpx, random, json, socket, struct, time, os, uuid
 import itertools, secrets, traceback, base64, collections, math
@@ -672,7 +672,7 @@ def _pb(tag, t, color=Colors.WHITE):
         if not isinstance(bot_state, _StubState):
             return
         t_str = datetime.now().strftime("%H:%M:%S")
-        print(f"{color}[{t_str}] [JIHAD{tag}] {t}{Colors.RESET}", flush=True)
+        print(f"{color}[{t_str}] [SABBIR{tag}] {t}{Colors.RESET}", flush=True)
     except Exception: pass
 
 def print_colored(t, c=Colors.WHITE):
@@ -1392,7 +1392,7 @@ def get_app_version(region: str = "ID") -> str:
     except Exception:
         return prof["default_client_version"]
 
-# ==================== BR RANKED PACKETS (match.txt / jihad) ====================
+# ==================== BR RANKED PACKETS (match.txt / sabbir) ====================
 # ==================== BR RANKED PACKET CONSTANTS ====================
 _BRR_14_1 = "088B823F5EADA61E020101000000000000130002001100014F7328B60F0000004676251400000000000000000000000000000000000000ff00000000cacfa16d"
 _BRR_14_3 = (
@@ -1419,7 +1419,7 @@ _BRR_14_11 = (
 )
 
 # ==================== TEAM PACKETS ====================
-def jihad_br_create_team(key, iv, game_version="1.132.21", region="BD"):
+def sabbir_br_create_team(key, iv, game_version="1.132.21", region="BD"):
     # BR Ranked mode — field 14 uses BRR constants (mode 6)
     reg = str(region or "BD").upper()
     fields = {
@@ -1443,23 +1443,23 @@ def jihad_br_create_team(key, iv, game_version="1.132.21", region="BD"):
             24: OB55_MAP_RESOURCES,
         }
     }
-    return jihad_br_create_packet(jihad_br_create_proto(fields).hex(), _jihad_br_prefix(reg), key, iv)
+    return sabbir_br_create_packet(sabbir_br_create_proto(fields).hex(), _sabbir_br_prefix(reg), key, iv)
 
-def jihad_br_create_proto(fields):
+def sabbir_br_create_proto(fields):
     """Alias to create_proto for match.txt BR Ranked packets."""
     return create_proto(fields)
 
-def jihad_br_create_packet(hex_data, prefix, key, iv):
+def sabbir_br_create_packet(hex_data, prefix, key, iv):
     """Alias to create_packet for match.txt BR Ranked packets."""
     return create_packet(hex_data, prefix, key, iv)
 
-def _jihad_br_prefix(region="BD"):
+def _sabbir_br_prefix(region="BD"):
     reg = str(region).upper() if region else "BD"
     if reg == "IND": return "0514"
     if reg == "BD": return "0519"
     return "0515"
 
-def jihad_br_join_match(account_id, group_id, key, iv, region="BD", game_version="1.132.21"):
+def sabbir_br_join_match(account_id, group_id, key, iv, region="BD", game_version="1.132.21"):
     """BR Ranked - join match packet."""
     reg = str(region or "BD").upper()
     fields = {1: 4, 2: {1: int(account_id), 3: int(account_id),
@@ -1470,26 +1470,26 @@ def jihad_br_join_match(account_id, group_id, key, iv, region="BD", game_version
         10: str(group_id), 11: {1: "IDC3", 2: 107, 3: reg},
         13: "en", 16: "374f5219", 20: {1: 21}, 23: "a_6534489873065906362",
         24: "https://dl-sg-production.freefiremobile.com/", 27: {1: 2, 2: 4}}}
-    return jihad_br_create_packet(jihad_br_create_proto(fields).hex(), _jihad_br_prefix(reg), key, iv)
+    return sabbir_br_create_packet(sabbir_br_create_proto(fields).hex(), _sabbir_br_prefix(reg), key, iv)
 
-def jihad_br_start_match(account_id, key, iv, region="BD"):
+def sabbir_br_start_match(account_id, key, iv, region="BD"):
     """BR Ranked - start match packet."""
     reg = str(region or "BD").upper()
     fields = {1: 9, 2: {1: int(account_id), 7: {1: "IDC3", 2: 410, 3: reg}}}
-    return jihad_br_create_packet(jihad_br_create_proto(fields).hex(), _jihad_br_prefix(reg), key, iv)
+    return sabbir_br_create_packet(sabbir_br_create_proto(fields).hex(), _sabbir_br_prefix(reg), key, iv)
 
-def jihad_br_get_team(account_id, key, iv):
+def sabbir_br_get_team(account_id, key, iv):
     """BR Ranked - refresh/get team state packet."""
-    return jihad_br_create_packet(jihad_br_create_proto({1: 72, 2: {1: int(account_id)}}).hex(), "0515", key, iv)
+    return sabbir_br_create_packet(sabbir_br_create_proto({1: 72, 2: {1: int(account_id)}}).hex(), "0515", key, iv)
 
 # Backward-compatibility aliases
-jihad_alias_create_team = jihad_br_create_team
-jihad_alias_create_proto = jihad_br_create_proto
-jihad_alias_create_packet = jihad_br_create_packet
-_jihad_alias_br_prefix = _jihad_br_prefix
-jihad_alias_join_match = jihad_br_join_match
-jihad_alias_start_match = jihad_br_start_match
-jihad_alias_get_team = jihad_br_get_team
+sabbir_alias_create_team = sabbir_br_create_team
+sabbir_alias_create_proto = sabbir_br_create_proto
+sabbir_alias_create_packet = sabbir_br_create_packet
+_sabbir_alias_br_prefix = _sabbir_br_prefix
+sabbir_alias_join_match = sabbir_br_join_match
+sabbir_alias_start_match = sabbir_br_start_match
+sabbir_alias_get_team = sabbir_br_get_team
 
 # =========================== MAJORLOGIN / GETLOGIN ===========================
 
@@ -1649,136 +1649,136 @@ _NEW_ANDROID_OS = [
 ]
 
 
-def _build_jihad_login_dict(access_token, open_id, ts_str, rand_ad_id, rand_ip,
+def _build_sabbir_login_dict(access_token, open_id, ts_str, rand_ad_id, rand_ip,
                              region="BD", client_ver=None):
     reg = str(region or "BD").upper()
     chosen_device = random.choice(_NEW_DEVICE_NAMES)
     chosen_os = random.choice(_NEW_ANDROID_OS)
-    JIHAD_LOGIN_FIELDS = {}
+    SABBIR_LOGIN_FIELDS = {}
 
     if reg in ("IND", "IN"):
-        JIHAD_LOGIN_FIELDS[3] = ts_str
-        JIHAD_LOGIN_FIELDS[4] = "free fire"
-        JIHAD_LOGIN_FIELDS[5] = 1
-        JIHAD_LOGIN_FIELDS[7] = str(client_ver or "1.134.21")
-        JIHAD_LOGIN_FIELDS[8] = chosen_os
-        JIHAD_LOGIN_FIELDS[9] = "Handheld"
-        JIHAD_LOGIN_FIELDS[10] = "WIFI"
-        JIHAD_LOGIN_FIELDS[11] = "WIFI"
-        JIHAD_LOGIN_FIELDS[12] = 1610
-        JIHAD_LOGIN_FIELDS[13] = 720
-        JIHAD_LOGIN_FIELDS[14] = "272"
-        JIHAD_LOGIN_FIELDS[15] = "ARM64 FP ASIMD AES | 5606 | 8"
-        JIHAD_LOGIN_FIELDS[16] = 7659
-        JIHAD_LOGIN_FIELDS[17] = "Adreno (TM) 610"
-        JIHAD_LOGIN_FIELDS[18] = "OpenGL ES 3.2 V@0615.98 (GIT@0c393b63cf, I94e2bd5684, 1746191168) (Date:05/02/25)"
-        JIHAD_LOGIN_FIELDS[19] = rand_ad_id
-        JIHAD_LOGIN_FIELDS[20] = rand_ip
-        JIHAD_LOGIN_FIELDS[21] = "en"
-        JIHAD_LOGIN_FIELDS[22] = str(open_id)
-        JIHAD_LOGIN_FIELDS[23] = "4"
-        JIHAD_LOGIN_FIELDS[24] = "Handheld"
-        JIHAD_LOGIN_FIELDS[25] = chosen_device
-        JIHAD_LOGIN_FIELDS[26] = "IND"
-        JIHAD_LOGIN_FIELDS[29] = str(access_token)
-        JIHAD_LOGIN_FIELDS[30] = 1
-        JIHAD_LOGIN_FIELDS[41] = "WIFI"
-        JIHAD_LOGIN_FIELDS[42] = "WIFI"
-        JIHAD_LOGIN_FIELDS[57] = "7428b253defc164018c604a1ebbfebdf"
-        JIHAD_LOGIN_FIELDS[60] = 105308
-        JIHAD_LOGIN_FIELDS[61] = 71063
-        JIHAD_LOGIN_FIELDS[62] = 2425
-        JIHAD_LOGIN_FIELDS[64] = 71191
-        JIHAD_LOGIN_FIELDS[65] = 105308
-        JIHAD_LOGIN_FIELDS[66] = 71191
-        JIHAD_LOGIN_FIELDS[67] = 105308
-        JIHAD_LOGIN_FIELDS[73] = 3
-        JIHAD_LOGIN_FIELDS[74] = "/data/app/~~TLO6Vcw_gTgruDm7-RlXBw==/com.garena.game.ffi-xLdrCd1_-yHt8gZWu5hoYw==/lib/arm64"
-        JIHAD_LOGIN_FIELDS[76] = 3
-        JIHAD_LOGIN_FIELDS[77] = "dd9d4c174e0472d34b7fd34bd5924bc9|/data/app/~~TLO6Vcw_gTgruDm7-RlXBw==/com.garena.game.ffi-xLdrCd1_-yHt8gZWu5hoYw==/base.apk"
-        JIHAD_LOGIN_FIELDS[78] = 3
-        JIHAD_LOGIN_FIELDS[79] = 2
-        JIHAD_LOGIN_FIELDS[81] = "64"
-        JIHAD_LOGIN_FIELDS[83] = "2019121269"
-        JIHAD_LOGIN_FIELDS[86] = "OpenGLES2"
-        JIHAD_LOGIN_FIELDS[87] = 4095
-        JIHAD_LOGIN_FIELDS[88] = 4
-        JIHAD_LOGIN_FIELDS[92] = 23280
-        JIHAD_LOGIN_FIELDS[93] = "android"
-        JIHAD_LOGIN_FIELDS[94] = "KqsHT0cG8J6T3KEYS5LdBYzcF7/3nDqu2jkhBqo5qOU5dHm1PoLlrhou3p5Rei7YKosANKYYDfUDguXUGUyDaZPlgPtHI8h/8YUY6YVDwfkg1fQf"
-        JIHAD_LOGIN_FIELDS[95] = 111207
-        JIHAD_LOGIN_FIELDS[96] = '{"cur_rate":[60,90,120],"support_etc2":false}'
-        JIHAD_LOGIN_FIELDS[97] = 1
-        JIHAD_LOGIN_FIELDS[99] = "4"
-        JIHAD_LOGIN_FIELDS[100] = "4"
-        JIHAD_LOGIN_FIELDS[104] = 35985
-        JIHAD_LOGIN_FIELDS[105] = 1
-        JIHAD_LOGIN_FIELDS[106] = "https://dl-tata.freefireind.in/live/ABHotUpdates/|https://core-tata.freefireind.in/live/ABHotUpdates/|ac2c27398b1d5d95a4b6b6e04fa94066"
-        JIHAD_LOGIN_FIELDS[107] = "1.1686d744a88f55b9"
+        SABBIR_LOGIN_FIELDS[3] = ts_str
+        SABBIR_LOGIN_FIELDS[4] = "free fire"
+        SABBIR_LOGIN_FIELDS[5] = 1
+        SABBIR_LOGIN_FIELDS[7] = str(client_ver or "1.134.21")
+        SABBIR_LOGIN_FIELDS[8] = chosen_os
+        SABBIR_LOGIN_FIELDS[9] = "Handheld"
+        SABBIR_LOGIN_FIELDS[10] = "WIFI"
+        SABBIR_LOGIN_FIELDS[11] = "WIFI"
+        SABBIR_LOGIN_FIELDS[12] = 1610
+        SABBIR_LOGIN_FIELDS[13] = 720
+        SABBIR_LOGIN_FIELDS[14] = "272"
+        SABBIR_LOGIN_FIELDS[15] = "ARM64 FP ASIMD AES | 5606 | 8"
+        SABBIR_LOGIN_FIELDS[16] = 7659
+        SABBIR_LOGIN_FIELDS[17] = "Adreno (TM) 610"
+        SABBIR_LOGIN_FIELDS[18] = "OpenGL ES 3.2 V@0615.98 (GIT@0c393b63cf, I94e2bd5684, 1746191168) (Date:05/02/25)"
+        SABBIR_LOGIN_FIELDS[19] = rand_ad_id
+        SABBIR_LOGIN_FIELDS[20] = rand_ip
+        SABBIR_LOGIN_FIELDS[21] = "en"
+        SABBIR_LOGIN_FIELDS[22] = str(open_id)
+        SABBIR_LOGIN_FIELDS[23] = "4"
+        SABBIR_LOGIN_FIELDS[24] = "Handheld"
+        SABBIR_LOGIN_FIELDS[25] = chosen_device
+        SABBIR_LOGIN_FIELDS[26] = "IND"
+        SABBIR_LOGIN_FIELDS[29] = str(access_token)
+        SABBIR_LOGIN_FIELDS[30] = 1
+        SABBIR_LOGIN_FIELDS[41] = "WIFI"
+        SABBIR_LOGIN_FIELDS[42] = "WIFI"
+        SABBIR_LOGIN_FIELDS[57] = "7428b253defc164018c604a1ebbfebdf"
+        SABBIR_LOGIN_FIELDS[60] = 105308
+        SABBIR_LOGIN_FIELDS[61] = 71063
+        SABBIR_LOGIN_FIELDS[62] = 2425
+        SABBIR_LOGIN_FIELDS[64] = 71191
+        SABBIR_LOGIN_FIELDS[65] = 105308
+        SABBIR_LOGIN_FIELDS[66] = 71191
+        SABBIR_LOGIN_FIELDS[67] = 105308
+        SABBIR_LOGIN_FIELDS[73] = 3
+        SABBIR_LOGIN_FIELDS[74] = "/data/app/~~TLO6Vcw_gTgruDm7-RlXBw==/com.garena.game.ffi-xLdrCd1_-yHt8gZWu5hoYw==/lib/arm64"
+        SABBIR_LOGIN_FIELDS[76] = 3
+        SABBIR_LOGIN_FIELDS[77] = "dd9d4c174e0472d34b7fd34bd5924bc9|/data/app/~~TLO6Vcw_gTgruDm7-RlXBw==/com.garena.game.ffi-xLdrCd1_-yHt8gZWu5hoYw==/base.apk"
+        SABBIR_LOGIN_FIELDS[78] = 3
+        SABBIR_LOGIN_FIELDS[79] = 2
+        SABBIR_LOGIN_FIELDS[81] = "64"
+        SABBIR_LOGIN_FIELDS[83] = "2019121269"
+        SABBIR_LOGIN_FIELDS[86] = "OpenGLES2"
+        SABBIR_LOGIN_FIELDS[87] = 4095
+        SABBIR_LOGIN_FIELDS[88] = 4
+        SABBIR_LOGIN_FIELDS[92] = 23280
+        SABBIR_LOGIN_FIELDS[93] = "android"
+        SABBIR_LOGIN_FIELDS[94] = "KqsHT0cG8J6T3KEYS5LdBYzcF7/3nDqu2jkhBqo5qOU5dHm1PoLlrhou3p5Rei7YKosANKYYDfUDguXUGUyDaZPlgPtHI8h/8YUY6YVDwfkg1fQf"
+        SABBIR_LOGIN_FIELDS[95] = 111207
+        SABBIR_LOGIN_FIELDS[96] = '{"cur_rate":[60,90,120],"support_etc2":false}'
+        SABBIR_LOGIN_FIELDS[97] = 1
+        SABBIR_LOGIN_FIELDS[99] = "4"
+        SABBIR_LOGIN_FIELDS[100] = "4"
+        SABBIR_LOGIN_FIELDS[104] = 35985
+        SABBIR_LOGIN_FIELDS[105] = 1
+        SABBIR_LOGIN_FIELDS[106] = "https://dl-tata.freefireind.in/live/ABHotUpdates/|https://core-tata.freefireind.in/live/ABHotUpdates/|ac2c27398b1d5d95a4b6b6e04fa94066"
+        SABBIR_LOGIN_FIELDS[107] = "1.1686d744a88f55b9"
     else:
-        JIHAD_LOGIN_FIELDS[3] = ts_str
-        JIHAD_LOGIN_FIELDS[4] = "free fire"
-        JIHAD_LOGIN_FIELDS[5] = 1
-        JIHAD_LOGIN_FIELDS[7] = str(client_ver or "1.132.21")
-        JIHAD_LOGIN_FIELDS[8] = chosen_os
-        JIHAD_LOGIN_FIELDS[9] = "Handheld"
-        JIHAD_LOGIN_FIELDS[10] = "WIFI"
-        JIHAD_LOGIN_FIELDS[11] = "WIFI"
-        JIHAD_LOGIN_FIELDS[12] = 1610
-        JIHAD_LOGIN_FIELDS[13] = 720
-        JIHAD_LOGIN_FIELDS[14] = "272"
-        JIHAD_LOGIN_FIELDS[15] = "ARM64 FP ASIMD AES | 5606 | 8"
-        JIHAD_LOGIN_FIELDS[16] = 7659
-        JIHAD_LOGIN_FIELDS[17] = "Adreno (TM) 610"
-        JIHAD_LOGIN_FIELDS[18] = "OpenGL ES 3.2 V@0615.98 (GIT@0c393b63cf, I94e2bd5684, 1746191168) (Date:05/02/25)"
-        JIHAD_LOGIN_FIELDS[19] = rand_ad_id
-        JIHAD_LOGIN_FIELDS[20] = rand_ip
-        JIHAD_LOGIN_FIELDS[21] = "en"
-        JIHAD_LOGIN_FIELDS[22] = str(open_id)
-        JIHAD_LOGIN_FIELDS[23] = "4"
-        JIHAD_LOGIN_FIELDS[24] = "Handheld"
-        JIHAD_LOGIN_FIELDS[25] = chosen_device
-        JIHAD_LOGIN_FIELDS[26] = "BD"
-        JIHAD_LOGIN_FIELDS[29] = str(access_token)
-        JIHAD_LOGIN_FIELDS[30] = 1
-        JIHAD_LOGIN_FIELDS[41] = "WIFI"
-        JIHAD_LOGIN_FIELDS[42] = "WIFI"
-        JIHAD_LOGIN_FIELDS[57] = "7428b253defc164018c604a1ebbfebdf"
-        JIHAD_LOGIN_FIELDS[60] = 105308
-        JIHAD_LOGIN_FIELDS[61] = 71075
-        JIHAD_LOGIN_FIELDS[62] = 2425
-        JIHAD_LOGIN_FIELDS[64] = 71203
-        JIHAD_LOGIN_FIELDS[65] = 105308
-        JIHAD_LOGIN_FIELDS[66] = 71203
-        JIHAD_LOGIN_FIELDS[67] = 105308
-        JIHAD_LOGIN_FIELDS[73] = 2
-        JIHAD_LOGIN_FIELDS[74] = "/data/app/~~vedwAbbHwtiShSYZg7WYSg==/com.dts.freefireth-wUl0d9zHDdl9ByuesHW2xQ==/lib/arm64"
-        JIHAD_LOGIN_FIELDS[76] = 1
-        JIHAD_LOGIN_FIELDS[77] = "b8e0cd5e295eee42f5860d3c86e483dd|/data/app/~~vedwAbbHwtiShSYZg7WYSg==/com.dts.freefireth-wUl0d9zHDdl9ByuesHW2xQ==/base.apk"
-        JIHAD_LOGIN_FIELDS[78] = 3
-        JIHAD_LOGIN_FIELDS[79] = 2
-        JIHAD_LOGIN_FIELDS[81] = "64"
-        JIHAD_LOGIN_FIELDS[83] = "2019121229"
-        JIHAD_LOGIN_FIELDS[85] = 3
-        JIHAD_LOGIN_FIELDS[86] = "OpenGLES2"
-        JIHAD_LOGIN_FIELDS[87] = 4095
-        JIHAD_LOGIN_FIELDS[88] = 4
-        JIHAD_LOGIN_FIELDS[92] = 10123
-        JIHAD_LOGIN_FIELDS[93] = "android"
-        JIHAD_LOGIN_FIELDS[94] = "KqsHT/JBfwCTDMrgzKaDGNvGCbzfv1uZ2UygUeRU+Tgdrz78N42mIyaTLaKXIJ2Wx1WsVrUvLhxBcq2OO0dMoVwxYeruFFxb/8ByahXQZzVgE5Vq"
-        JIHAD_LOGIN_FIELDS[95] = 111207
-        JIHAD_LOGIN_FIELDS[96] = '{"cur_rate":[60,90,120],"support_etc2":false}'
-        JIHAD_LOGIN_FIELDS[97] = 1
-        JIHAD_LOGIN_FIELDS[99] = "4"
-        JIHAD_LOGIN_FIELDS[100] = "4"
-        JIHAD_LOGIN_FIELDS[102] = bytes.fromhex("43014246555d055663")
-        JIHAD_LOGIN_FIELDS[103] = 1
-        JIHAD_LOGIN_FIELDS[104] = 49863
-        JIHAD_LOGIN_FIELDS[105] = 1
-        JIHAD_LOGIN_FIELDS[106] = "https://dl-bs.ggpolarbear.com/live/ABHotUpdates/|https://core-bs.ggpolarbear.com/live/ABHotUpdates/|ac2c27398b1d5d95a4b6b6e04fa94066"
-        JIHAD_LOGIN_FIELDS[107] = "1.7808b26c4b1c200c"
+        SABBIR_LOGIN_FIELDS[3] = ts_str
+        SABBIR_LOGIN_FIELDS[4] = "free fire"
+        SABBIR_LOGIN_FIELDS[5] = 1
+        SABBIR_LOGIN_FIELDS[7] = str(client_ver or "1.132.21")
+        SABBIR_LOGIN_FIELDS[8] = chosen_os
+        SABBIR_LOGIN_FIELDS[9] = "Handheld"
+        SABBIR_LOGIN_FIELDS[10] = "WIFI"
+        SABBIR_LOGIN_FIELDS[11] = "WIFI"
+        SABBIR_LOGIN_FIELDS[12] = 1610
+        SABBIR_LOGIN_FIELDS[13] = 720
+        SABBIR_LOGIN_FIELDS[14] = "272"
+        SABBIR_LOGIN_FIELDS[15] = "ARM64 FP ASIMD AES | 5606 | 8"
+        SABBIR_LOGIN_FIELDS[16] = 7659
+        SABBIR_LOGIN_FIELDS[17] = "Adreno (TM) 610"
+        SABBIR_LOGIN_FIELDS[18] = "OpenGL ES 3.2 V@0615.98 (GIT@0c393b63cf, I94e2bd5684, 1746191168) (Date:05/02/25)"
+        SABBIR_LOGIN_FIELDS[19] = rand_ad_id
+        SABBIR_LOGIN_FIELDS[20] = rand_ip
+        SABBIR_LOGIN_FIELDS[21] = "en"
+        SABBIR_LOGIN_FIELDS[22] = str(open_id)
+        SABBIR_LOGIN_FIELDS[23] = "4"
+        SABBIR_LOGIN_FIELDS[24] = "Handheld"
+        SABBIR_LOGIN_FIELDS[25] = chosen_device
+        SABBIR_LOGIN_FIELDS[26] = "BD"
+        SABBIR_LOGIN_FIELDS[29] = str(access_token)
+        SABBIR_LOGIN_FIELDS[30] = 1
+        SABBIR_LOGIN_FIELDS[41] = "WIFI"
+        SABBIR_LOGIN_FIELDS[42] = "WIFI"
+        SABBIR_LOGIN_FIELDS[57] = "7428b253defc164018c604a1ebbfebdf"
+        SABBIR_LOGIN_FIELDS[60] = 105308
+        SABBIR_LOGIN_FIELDS[61] = 71075
+        SABBIR_LOGIN_FIELDS[62] = 2425
+        SABBIR_LOGIN_FIELDS[64] = 71203
+        SABBIR_LOGIN_FIELDS[65] = 105308
+        SABBIR_LOGIN_FIELDS[66] = 71203
+        SABBIR_LOGIN_FIELDS[67] = 105308
+        SABBIR_LOGIN_FIELDS[73] = 2
+        SABBIR_LOGIN_FIELDS[74] = "/data/app/~~vedwAbbHwtiShSYZg7WYSg==/com.dts.freefireth-wUl0d9zHDdl9ByuesHW2xQ==/lib/arm64"
+        SABBIR_LOGIN_FIELDS[76] = 1
+        SABBIR_LOGIN_FIELDS[77] = "b8e0cd5e295eee42f5860d3c86e483dd|/data/app/~~vedwAbbHwtiShSYZg7WYSg==/com.dts.freefireth-wUl0d9zHDdl9ByuesHW2xQ==/base.apk"
+        SABBIR_LOGIN_FIELDS[78] = 3
+        SABBIR_LOGIN_FIELDS[79] = 2
+        SABBIR_LOGIN_FIELDS[81] = "64"
+        SABBIR_LOGIN_FIELDS[83] = "2019121229"
+        SABBIR_LOGIN_FIELDS[85] = 3
+        SABBIR_LOGIN_FIELDS[86] = "OpenGLES2"
+        SABBIR_LOGIN_FIELDS[87] = 4095
+        SABBIR_LOGIN_FIELDS[88] = 4
+        SABBIR_LOGIN_FIELDS[92] = 10123
+        SABBIR_LOGIN_FIELDS[93] = "android"
+        SABBIR_LOGIN_FIELDS[94] = "KqsHT/JBfwCTDMrgzKaDGNvGCbzfv1uZ2UygUeRU+Tgdrz78N42mIyaTLaKXIJ2Wx1WsVrUvLhxBcq2OO0dMoVwxYeruFFxb/8ByahXQZzVgE5Vq"
+        SABBIR_LOGIN_FIELDS[95] = 111207
+        SABBIR_LOGIN_FIELDS[96] = '{"cur_rate":[60,90,120],"support_etc2":false}'
+        SABBIR_LOGIN_FIELDS[97] = 1
+        SABBIR_LOGIN_FIELDS[99] = "4"
+        SABBIR_LOGIN_FIELDS[100] = "4"
+        SABBIR_LOGIN_FIELDS[102] = bytes.fromhex("43014246555d055663")
+        SABBIR_LOGIN_FIELDS[103] = 1
+        SABBIR_LOGIN_FIELDS[104] = 49863
+        SABBIR_LOGIN_FIELDS[105] = 1
+        SABBIR_LOGIN_FIELDS[106] = "https://dl-bs.ggpolarbear.com/live/ABHotUpdates/|https://core-bs.ggpolarbear.com/live/ABHotUpdates/|ac2c27398b1d5d95a4b6b6e04fa94066"
+        SABBIR_LOGIN_FIELDS[107] = "1.7808b26c4b1c200c"
 
-    return JIHAD_LOGIN_FIELDS
+    return SABBIR_LOGIN_FIELDS
 
 
 async def get_payload(access_token, open_id, platform, version,
@@ -1788,11 +1788,11 @@ async def get_payload(access_token, open_id, platform, version,
     dev = get_device_for_account(str(uid_hint or open_id))
     rand_ip = dev.get("client_ip") or _mini_random_ip(reg)
     rand_ad_id = dev.get("unique_device_id") or f"Google|{uuid.uuid4()}"
-    JIHAD_LOGIN_FIELDS = _build_jihad_login_dict(
+    SABBIR_LOGIN_FIELDS = _build_sabbir_login_dict(
         access_token, open_id, server_time_str, rand_ad_id, rand_ip,
         region=reg, client_ver=version,
     )
-    enc_payload = bytes.fromhex(encrypt_aes(create_proto(JIHAD_LOGIN_FIELDS).hex()))
+    enc_payload = bytes.fromhex(encrypt_aes(create_proto(SABBIR_LOGIN_FIELDS).hex()))
     return enc_payload, enc_payload
 
 
@@ -4500,7 +4500,7 @@ def load_accounts():
 # =========================== MAIN ===========================
 async def main():
     global TEAM_SIZE, TEAM_BOTS, USER_GAME_UID, CLAN_ID, AUTO_JOIN_CLAN, GEN_NAME_PREFIX
-    print_colored("JIHAD BR RANK GLORY BOT")
+    print_colored("SABBIR BR RANK GLORY BOT")
     loop = asyncio.get_running_loop()
 
     async def _ask(prompt: str) -> str:

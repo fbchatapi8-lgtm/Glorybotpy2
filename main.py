@@ -39,14 +39,14 @@ CYAN = "\033[96m"
 RESET = "\033[0m"
 
 # ═══════════════════════════════════════════════════════════════
-#  JIHAD CONFIG & FALLBACKS (BD + IND)
+#  SABBIR CONFIG & FALLBACKS (BD + IND)
 # ═══════════════════════════════════════════════════════════════
 TARGET_COUNT = 4
 THREADS_COUNT = 4
 REGISTER_INTERVAL = 0.15
 DEFAULT_REGION = "BD"
 NAME_PREFIX = "ZX"
-PASSWORD_PREFIX = "JIHAD_PASS_"
+PASSWORD_PREFIX = "SABBIR_PASS_"
 VERBOSE = False
 
 FALLBACK_API_BASE = "https://100067.connect.garena.com"
@@ -158,7 +158,7 @@ def _status(tag: str, msg: str, color: str = GREEN):
     if not VERBOSE:
         return
     with _print_lock:
-        print(f"{color}[JIHAD | {tag}] {msg}{RESET}", flush=True)
+        print(f"{color}[SABBIR | {tag}] {msg}{RESET}", flush=True)
 
 
 def _host_of(url: str) -> str:
@@ -489,16 +489,16 @@ _ZX_SUPERSCRIPT = {
 }
 
 _ZX_UNIQUE_STYLES = [
-    "ƵӾ・",
-    "乙乂乡",
-    "ᏃᎲ么",
-    "乙ﾒシ",
-    "Ƶﾒ々",
-    "Ꮓ乂ツ",
-    "乙Ӿ气",
-    "Ƶ乂尺",
-    "Ꮓﾒ٭",
-    "乙Ꮂ么",
+    "arif",
+    "arif乡",
+    "ARIF么",
+    "ARIFシ",
+    "ARIF々",
+    "ARIFツ",
+    "ARIF气",
+    "arif尺",
+    "arif٭",
+    "arif么",
 ]
 
 
@@ -544,10 +544,10 @@ def _login_proto(open_id, access_token, lang, region, client_ver, device_name=No
     chosen_device = device_name or random.choice(DEVICE_NAMES)
     chosen_os = random.choice(ANDROID_OS_VERSIONS)
 
-    JIHAD_PAYLOAD = {}
+    SABBIR_PAYLOAD = {}
 
     if reg in ("IND", "IN"):
-        JIHAD_PAYLOAD.update({
+        SABBIR_PAYLOAD.update({
             3: now_str, 4: "free fire", 5: 1, 7: client_ver,
             8: chosen_os, 9: "Handheld", 10: "WIFI", 11: "WIFI",
             12: 1610, 13: 720, 14: "272", 15: "ARM64 FP ASIMD AES | 5606 | 8",
@@ -570,7 +570,7 @@ def _login_proto(open_id, access_token, lang, region, client_ver, device_name=No
             107: "1.1686d744a88f55b9",
         })
     else:
-        JIHAD_PAYLOAD.update({
+        SABBIR_PAYLOAD.update({
             3: now_str, 4: "free fire", 5: 1, 7: client_ver,
             8: chosen_os, 9: "Handheld", 10: "WIFI", 11: "WIFI",
             12: 1610, 13: 720, 14: "272", 15: "ARM64 FP ASIMD AES | 5606 | 8",
@@ -593,7 +593,7 @@ def _login_proto(open_id, access_token, lang, region, client_ver, device_name=No
             107: "1.7808b26c4b1c200c",
         })
 
-    return _encrypt(_proto(JIHAD_PAYLOAD))
+    return _encrypt(_proto(SABBIR_PAYLOAD))
 
 
 def register_guest_only(region="BD", vc=None, tag="P1"):
@@ -921,7 +921,7 @@ def save_accounts(accounts):
 
 def _select_server():
     print("\n ╭───────────────────────────────────────╮")
-    print(" │  ⚡ JIHAD SERVER SELECTION (4 IDs) ⚡ │")
+    print(" │  ⚡ SABBIR SERVER SELECTION (4 IDs) ⚡ │")
     print(" ├───────────────────────────────────────┤")
     print(" │  [1] Bangladesh (BD)                  │")
     print(" │  [2] India (IND)                      │")
@@ -937,11 +937,11 @@ def _select_server():
 
 def main():
     region = _select_server()
-    print(f"\n{CYAN}[JIHAD Version Check] Checking live game version for {region}...{RESET}", flush=True)
+    print(f"\n{CYAN}[SABBIR Version Check] Checking live game version for {region}...{RESET}", flush=True)
     vc = check_version(region)
     src_tag = "LIVE" if vc["live"] else "FALLBACK"
     print(
-        f" {GREEN}[JIHAD ✓] {region} ({src_tag}) │ {vc['release_version']} │ v{vc['client_version']}{RESET}",
+        f" {GREEN}[SABBIR ✓] {region} ({src_tag}) │ {vc['release_version']} │ v{vc['client_version']}{RESET}",
         flush=True,
     )
 
@@ -987,7 +987,7 @@ def main():
                     n = len(verified)
                     with _print_lock:
                         print(
-                            f" {GREEN}[JIHAD ✓ {n}/{TARGET_COUNT}] {res['name']} │ "
+                            f" {GREEN}[SABBIR ✓ {n}/{TARGET_COUNT}] {res['name']} │ "
                             f"UID {format_uid(res['uid'])} │ ID {format_uid(res['account_id'])}{RESET}",
                             flush=True,
                         )
@@ -999,7 +999,7 @@ def main():
 
     verified = verified[:TARGET_COUNT]
     save_accounts(verified)
-    print(f"\n{GREEN}JIHAD Done: {len(verified)}/{TARGET_COUNT} {region} accounts verified & saved in {time.time() - t0:.2f}s{RESET}", flush=True)
+    print(f"\n{GREEN}SABBIR Done: {len(verified)}/{TARGET_COUNT} {region} accounts verified & saved in {time.time() - t0:.2f}s{RESET}", flush=True)
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # ==============================================================================
-#  JIHAD GLORY ENGINE — Ultra-Sleek Zero-Wrap Terminal Studio (BD + IND)
-#  Brand: JIHAD | Account Style: Unique ZX | Layout: Exact 46-Col Non-Breaking
+#  SABBIR GLORY ENGINE — Ultra-Sleek Zero-Wrap Terminal Studio (BD + IND)
+#  Brand: SABBIR | Account Style: Unique ZX | Layout: Exact 46-Col Non-Breaking
 # ==============================================================================
 
 import asyncio
@@ -77,7 +77,7 @@ class Colors:
     RESET = "\033[0m"
 
 
-class _JihadTheme:
+class _SabbirTheme:
     R       = "\033[0m"
     B       = "\033[1m"
     DIM     = "\033[2m"
@@ -158,13 +158,13 @@ def _fit_ansi(text: str, max_w: int) -> str:
         out.append(ch)
         cur += cw
         i += 1
-    out.append("…" + _JihadTheme.R)
+    out.append("…" + _SabbirTheme.R)
     return "".join(out)
 
 
 def _box_line(content: str, border_color: str, total_w: int) -> str:
     """Render one exact-width box row: ' │ <content padded> │'."""
-    J = _JihadTheme
+    J = _SabbirTheme
     inner = total_w - 4  # '│ ' + content + ' │'
     fitted = _fit_ansi(content, inner)
     pad = max(0, inner - _vis_len(fitted))
@@ -172,7 +172,7 @@ def _box_line(content: str, border_color: str, total_w: int) -> str:
 
 
 def _box_top(title: str, border_color: str, total_w: int) -> str:
-    J = _JihadTheme
+    J = _SabbirTheme
     t_str = f" {title} "
     t_vis = _vis_len(t_str)
     dashes = max(1, total_w - 4 - t_vis)
@@ -180,28 +180,28 @@ def _box_top(title: str, border_color: str, total_w: int) -> str:
 
 
 def _box_mid(border_color: str, total_w: int) -> str:
-    J = _JihadTheme
+    J = _SabbirTheme
     return f" {border_color}├{'─' * (total_w - 2)}┤{J.R}"
 
 
 def _box_bot(border_color: str, total_w: int) -> str:
-    J = _JihadTheme
+    J = _SabbirTheme
     return f" {border_color}╰{'─' * (total_w - 2)}╯{J.R}"
 
 
 def _print_mini_box(tag: str, msg: str, t: str, color: str):
     W = _term_box_width()
     lines = [
-        _box_top(f"JIHAD · {tag} · {t}", color, W),
-        _box_line(f"{_JihadTheme.ICE}{msg}{_JihadTheme.R}", color, W),
+        _box_top(f"SABBIR · {tag} · {t}", color, W),
+        _box_line(f"{_SabbirTheme.ICE}{msg}{_SabbirTheme.R}", color, W),
         _box_bot(color, W),
     ]
     print("\n".join(lines), flush=True)
 
 
-def print_rule(title="", color=_JihadTheme.VIOLET):
+def print_rule(title="", color=_SabbirTheme.VIOLET):
     W = _term_box_width()
-    J = _JihadTheme
+    J = _SabbirTheme
     if title:
         t_clean = f" {title} "
         rem = max(2, W - _vis_len(t_clean) - 2)
@@ -219,19 +219,19 @@ def print_colored(text: str, color: str = Colors.WHITE):
 
 
 def print_success(text: str):
-    print_colored(f"[JIHAD ✓] {text}", Colors.GREEN)
+    print_colored(f"[SABBIR ✓] {text}", Colors.GREEN)
 
 
 def print_error(text: str):
-    print_colored(f"[JIHAD ✗] {text}", Colors.RED)
+    print_colored(f"[SABBIR ✗] {text}", Colors.RED)
 
 
 def print_warning(text: str):
-    print_colored(f"[JIHAD !] {text}", Colors.YELLOW)
+    print_colored(f"[SABBIR !] {text}", Colors.YELLOW)
 
 
 def print_info(text: str):
-    print_colored(f"[JIHAD i] {text}", Colors.CYAN)
+    print_colored(f"[SABBIR i] {text}", Colors.CYAN)
 
 
 # ==================== BOT STATE ====================
@@ -254,7 +254,7 @@ class BotState:
 
     def log(self, msg: str, level: str = "info"):
         try:
-            J = _JihadTheme
+            J = _SabbirTheme
             W = _term_box_width()
             t = datetime.now().strftime("%H:%M:%S")
             s = str(msg)
@@ -542,13 +542,13 @@ async def _load_and_start_existing_bots() -> int:
     return started
 
 
-# ==================== ULTRA-SLEEK JIHAD STUDIO WIZARD ====================
-def _jihad_clear():
+# ==================== ULTRA-SLEEK SABBIR STUDIO WIZARD ====================
+def _sabbir_clear():
     os.system("clear" if os.name == "posix" else "cls")
 
 
-def _jihad_banner():
-    J = _JihadTheme
+def _sabbir_banner():
+    J = _SabbirTheme
     W = _term_box_width()
     glory_val = 702
     try:
@@ -557,11 +557,11 @@ def _jihad_banner():
                 glory_val = int(json.load(gf).get("glory", 702))
     except Exception:
         pass
-    acc_cnt = len(_jihad_load_existing_accounts())
+    acc_cnt = len(_sabbir_load_existing_accounts())
     lines = [
-        _box_top("⚡ JIHAD GLORY STUDIO · OB55 ⚡", J.CYAN, W),
-        _box_line(f"{J.GOLD}{J.B}★ JIHAD BR RANK AUTOMATION ★{J.R}", J.CYAN, W),
-        _box_line(f"{J.VIOLET}▸{J.R} {J.ICE}Servers:{J.R} {J.EMERALD}BD{J.R} {J.SLATE}/{J.R} {J.SKY}IND{J.R}  {J.SLATE}│{J.R}  {J.ICE}Name:{J.R} {J.PINK}ZX Style{J.R}", J.CYAN, W),
+        _box_top("⚡ SABBIR GLORY STUDIO · OB55 ⚡", J.CYAN, W),
+        _box_line(f"{J.GOLD}{J.B}★ SABBIR BR RANK AUTOMATION ★{J.R}", J.CYAN, W),
+        _box_line(f"{J.VIOLET}▸{J.R} {J.ICE}Servers:{J.R} {J.EMERALD}BD{J.R} {J.SLATE}/{J.R} {J.SKY}IND{J.R}  {J.SLATE}│{J.R}  {J.ICE}Name:{J.R} {J.PINK}SABBIR Style{J.R}", J.CYAN, W),
         _box_mid(J.CYAN, W),
         _box_line(f"{J.GOLD}🎖 Glory:{J.R} {J.ICE}{J.B}{glory_val}{J.R}  {J.SLATE}│{J.R}  {J.MINT}Saved IDs:{J.R} {J.ICE}{J.B}{acc_cnt}{J.R}  {J.SLATE}│{J.R}  {J.EMERALD}● READY{J.R}", J.CYAN, W),
         _box_bot(J.CYAN, W),
@@ -569,7 +569,7 @@ def _jihad_banner():
     print("\n".join(lines), flush=True)
 
 
-def _jihad_box(title, rows, color=_JihadTheme.CYAN):
+def _sabbir_box(title, rows, color=_SabbirTheme.CYAN):
     W = _term_box_width()
     out = [_box_top(title, color, W)]
     for ln in rows:
@@ -578,45 +578,45 @@ def _jihad_box(title, rows, color=_JihadTheme.CYAN):
     print("\n".join(out), flush=True)
 
 
-def _jihad_ok(m):
+def _sabbir_ok(m):
     W = _term_box_width()
-    print(f" {_fit_ansi(f'{_JihadTheme.EMERALD}[JIHAD ✓]{_JihadTheme.R} {_JihadTheme.ICE}{m}{_JihadTheme.R}', W)}", flush=True)
+    print(f" {_fit_ansi(f'{_SabbirTheme.EMERALD}[SABBIR ✓]{_SabbirTheme.R} {_SabbirTheme.ICE}{m}{_SabbirTheme.R}', W)}", flush=True)
 
 
-def _jihad_err(m):
+def _sabbir_err(m):
     W = _term_box_width()
-    print(f" {_fit_ansi(f'{_JihadTheme.CRIMSON}[JIHAD ✘]{_JihadTheme.R} {_JihadTheme.CRIMSON}{m}{_JihadTheme.R}', W)}", flush=True)
+    print(f" {_fit_ansi(f'{_SabbirTheme.CRIMSON}[SABBIR ✘]{_SabbirTheme.R} {_SabbirTheme.CRIMSON}{m}{_SabbirTheme.R}', W)}", flush=True)
 
 
-def _jihad_warn(m):
+def _sabbir_warn(m):
     W = _term_box_width()
-    print(f" {_fit_ansi(f'{_JihadTheme.AMBER}[JIHAD !]{_JihadTheme.R} {_JihadTheme.AMBER}{m}{_JihadTheme.R}', W)}", flush=True)
+    print(f" {_fit_ansi(f'{_SabbirTheme.AMBER}[SABBIR !]{_SabbirTheme.R} {_SabbirTheme.AMBER}{m}{_SabbirTheme.R}', W)}", flush=True)
 
 
-def _jihad_ask(p, d=""):
+def _sabbir_ask(p, d=""):
     try:
-        v = input(f" {_JihadTheme.CYAN}╰─▶{_JihadTheme.R} {p}").strip()
+        v = input(f" {_SabbirTheme.CYAN}╰─▶{_SabbirTheme.R} {p}").strip()
         return v if v else d
     except EOFError:
         return d
 
 
-def _jihad_typing(msg, delay=0.008, color=_JihadTheme.EMERALD):
+def _sabbir_typing(msg, delay=0.008, color=_SabbirTheme.EMERALD):
     W = _term_box_width()
     clean_msg = _fit_ansi(msg, W - 2)
     for ch in clean_msg:
-        print(f"{color}{ch}{_JihadTheme.R}", end="", flush=True)
+        print(f"{color}{ch}{_SabbirTheme.R}", end="", flush=True)
         time.sleep(delay)
     print()
 
 
-_JIHAD_AUTO_BIO     = "[b][c][ff00ae] join discussion channel"
-_JIHAD_SKILL_HOMOR  = 5506
-_JIHAD_CLAIM_AVATAR = bytes.fromhex("27 D2 78 C5 57 91 4A 29 99 12 90 FC 2D C8 F6 D2")
-_JIHAD_CHOOSE_PIC   = bytes.fromhex("9B B7 A3 17 CD 23 52 54 FE D7 1E C2 EB A1 E7 18")
+_SABBIR_AUTO_BIO     = "[b][c][ff00ae] join discussion channel"
+_SABBIR_SKILL_HOMOR  = 5506
+_SABBIR_CLAIM_AVATAR = bytes.fromhex("27 D2 78 C5 57 91 4A 29 99 12 90 FC 2D C8 F6 D2")
+_SABBIR_CHOOSE_PIC   = bytes.fromhex("9B B7 A3 17 CD 23 52 54 FE D7 1E C2 EB A1 E7 18")
 
 
-def _jihad_make_session():
+def _sabbir_make_session():
     s = requests.Session()
     s.verify = False
     from requests.adapters import HTTPAdapter
@@ -628,7 +628,7 @@ def _jihad_make_session():
     return s
 
 
-def _jihad_client_headers(jwt, surl, rel_ver):
+def _sabbir_client_headers(jwt, surl, rel_ver):
     host = surl.replace("https://", "").replace("http://", "").split("/")[0]
     return {
         "authorization": f"Bearer {jwt}", "x-ga": "v1 1",
@@ -639,16 +639,16 @@ def _jihad_client_headers(jwt, surl, rel_ver):
     }
 
 
-def _jihad_auto_homer(session, jwt, surl, rel_ver):
+def _sabbir_auto_homer(session, jwt, surl, rel_ver):
     try:
-        hdrs = _jihad_client_headers(jwt, surl, rel_ver)
+        hdrs = _sabbir_client_headers(jwt, surl, rel_ver)
         p1 = bytes.fromhex(encrypt_aes(create_proto({1: 1}).hex()))
         r1 = session.post(f"{surl}/GiveAccountNewbieRoles", headers=hdrs, data=p1, timeout=12, verify=False)
         time.sleep(0.3)
         homer_fields = {
             1: {1: 102000037},
             2: {1: 102000037, 2: 50462976, 3: 414929892933512066, 4: 0},
-            6: {1: {1: 1, 2: 102000037, 3: {1: 3, 2: _JIHAD_SKILL_HOMOR}, 6: "PRESET 1", 7: 1}},
+            6: {1: {1: 1, 2: 102000037, 3: {1: 3, 2: _SABBIR_SKILL_HOMOR}, 6: "PRESET 1", 7: 1}},
             11: 1,
         }
         p2 = bytes.fromhex(encrypt_aes(create_proto(homer_fields).hex()))
@@ -658,19 +658,19 @@ def _jihad_auto_homer(session, jwt, surl, rel_ver):
         return False
 
 
-def _jihad_auto_banner(session, jwt, surl, rel_ver):
+def _sabbir_auto_banner(session, jwt, surl, rel_ver):
     try:
-        hdrs = _jihad_client_headers(jwt, surl, rel_ver)
-        r1 = session.post(f"{surl}/ClaimAvatarProficiencyAward", headers=hdrs, data=_JIHAD_CLAIM_AVATAR, timeout=12, verify=False)
-        r2 = session.post(f"{surl}/ChooseHeadPic", headers=hdrs, data=_JIHAD_CHOOSE_PIC, timeout=12, verify=False)
+        hdrs = _sabbir_client_headers(jwt, surl, rel_ver)
+        r1 = session.post(f"{surl}/ClaimAvatarProficiencyAward", headers=hdrs, data=_SABBIR_CLAIM_AVATAR, timeout=12, verify=False)
+        r2 = session.post(f"{surl}/ChooseHeadPic", headers=hdrs, data=_SABBIR_CHOOSE_PIC, timeout=12, verify=False)
         return r1.status_code == 200 and r2.status_code == 200
     except Exception:
         return False
 
 
-def _jihad_auto_bio(session, jwt, surl, rel_ver, bio_text=_JIHAD_AUTO_BIO):
+def _sabbir_auto_bio(session, jwt, surl, rel_ver, bio_text=_SABBIR_AUTO_BIO):
     try:
-        hdrs = _jihad_client_headers(jwt, surl, rel_ver)
+        hdrs = _sabbir_client_headers(jwt, surl, rel_ver)
         hdrs["user-agent"] = "UnityPlayer/2018.4.12f1 (UnityWebRequest/1.0, libcurl/8.5.0-DEV)"
         hdrs["x-unity-version"] = "2018.4.12f1"
         hdrs["x-ga-sv"] = str(int(time.time()))
@@ -681,7 +681,7 @@ def _jihad_auto_bio(session, jwt, surl, rel_ver, bio_text=_JIHAD_AUTO_BIO):
         return False
 
 
-def _jihad_load_existing_accounts():
+def _sabbir_load_existing_accounts():
     if not os.path.exists(ACCOUNTS_FILE):
         return []
     try:
@@ -697,71 +697,71 @@ def _jihad_load_existing_accounts():
         return []
 
 
-def _jihad_terminal_wizard():
-    J = _JihadTheme
-    _jihad_clear()
-    _jihad_banner()
+def _sabbir_terminal_wizard():
+    J = _SabbirTheme
+    _sabbir_clear()
+    _sabbir_banner()
     print()
-    _jihad_box("STEP 1 · LAUNCH MODE", [
+    _sabbir_box("STEP 1 · LAUNCH MODE", [
         f"{J.EMERALD}[1]{J.R} {J.B}{J.ICE}Create 4 Accounts{J.R} {J.SLATE}(Full 4-Bot Squad){J.R}",
         f"{J.AMBER}[2]{J.R} {J.B}{J.ICE}Load Saved Accounts{J.R} {J.SLATE}(accounts.json){J.R}",
     ], color=J.CYAN)
     print()
 
     while True:
-        ch = _jihad_ask(f"{J.ICE}Select Mode{J.R} {J.VIOLET}(1 / 2){J.R} : ")
+        ch = _sabbir_ask(f"{J.ICE}Select Mode{J.R} {J.VIOLET}(1 / 2){J.R} : ")
         if ch == "1":
             total = 4
             break
         if ch == "2":
-            existing_accs = _jihad_load_existing_accounts()
+            existing_accs = _sabbir_load_existing_accounts()
             if existing_accs:
                 team_cnt = max(1, (len(existing_accs) + TEAM_SIZE - 1) // TEAM_SIZE)
                 print()
-                _jihad_ok(f"Loaded {J.EMERALD}{len(existing_accs)}{J.ICE} IDs -> {J.GOLD}{team_cnt} Squad(s){J.ICE}")
+                _sabbir_ok(f"Loaded {J.EMERALD}{len(existing_accs)}{J.ICE} IDs -> {J.GOLD}{team_cnt} Squad(s){J.ICE}")
                 time.sleep(0.4)
                 return "SKIP", existing_accs, None
             print()
-            _jihad_warn("accounts.json-এ কোনো অ্যাকাউন্ট পাওয়া যায়নি!")
+            _sabbir_warn("accounts.json-এ কোনো অ্যাকাউন্ট পাওয়া যায়নি!")
             continue
-        _jihad_warn("ভুল অপশন! 1 অথবা 2 দিন।")
+        _sabbir_warn("ভুল অপশন! 1 অথবা 2 দিন।")
 
     print()
-    _jihad_box("STEP 2 · SERVER REGION", [
+    _sabbir_box("STEP 2 · SERVER REGION", [
         f"{J.EMERALD}[1]{J.R} {J.B}{J.ICE}Bangladesh (BD){J.R}  {J.SLATE}▸ Dhaka Node{J.R}",
         f"{J.SKY}[2]{J.R} {J.B}{J.ICE}India (IND){J.R}      {J.SLATE}▸ Mumbai Node{J.R}",
     ], color=J.VIOLET)
     print()
     while True:
-        rc = _jihad_ask(f"{J.ICE}Choose Server{J.R} {J.VIOLET}(1 / 2){J.R} : ", "1")
+        rc = _sabbir_ask(f"{J.ICE}Choose Server{J.R} {J.VIOLET}(1 / 2){J.R} : ", "1")
         if rc in ("1", "BD"):
             region = "BD"
             break
         if rc in ("2", "IND", "IN"):
             region = "IND"
             break
-        _jihad_warn("1 (BD) অথবা 2 (IND) দিন।")
+        _sabbir_warn("1 (BD) অথবা 2 (IND) দিন।")
 
     print()
-    _jihad_box(f"STEP 3 · GUILD AUTO-JOIN ({region})", [
+    _sabbir_box(f"STEP 3 · GUILD AUTO-JOIN ({region})", [
         f"{J.ICE}Guild ID দিন অথবা স্কিপ করতে {J.GOLD}0{J.ICE} চাপুন{J.R}",
     ], color=J.TEAL)
     print()
     while True:
-        clan_id = _jihad_ask(f"{J.ICE}Guild ID{J.R} {J.VIOLET}(0 = skip){J.R} : ", "0")
+        clan_id = _sabbir_ask(f"{J.ICE}Guild ID{J.R} {J.VIOLET}(0 = skip){J.R} : ", "0")
         if clan_id in ("0", ""):
             clan_id = None
             break
         if clan_id.isdigit():
             break
-        _jihad_warn("Guild ID অবশ্যই শুধু সংখ্যা হতে হবে!")
+        _sabbir_warn("Guild ID অবশ্যই শুধু সংখ্যা হতে হবে!")
 
-    _jihad_clear()
-    _jihad_banner()
+    _sabbir_clear()
+    _sabbir_banner()
     print()
-    _jihad_box(f"JIHAD · {region} SQUAD GENERATOR", [
+    _sabbir_box(f"SABBIR · {region} SQUAD GENERATOR", [
         f"{J.CYAN}Server{J.R} : {J.EMERALD}{J.B}{region}{J.R}   {J.SLATE}│{J.R}   {J.CYAN}Target{J.R} : {J.GOLD}{total} IDs{J.R}",
-        f"{J.CYAN}Guild{J.R}  : {J.ICE}{clan_id if clan_id else 'Skipped'}{J.R}   {J.SLATE}│{J.R}   {J.CYAN}Style{J.R}  : {J.PINK}ZX Unique{J.R}",
+        f"{J.CYAN}Guild{J.R}  : {J.ICE}{clan_id if clan_id else 'Skipped'}{J.R}   {J.SLATE}│{J.R}   {J.CYAN}Style{J.R}  : {J.PINK}SABBIR Unique{J.R}",
     ], color=J.VIOLET)
     print()
 
@@ -802,7 +802,7 @@ def _jihad_terminal_wizard():
                 frame_lines = [
                     _box_top(f"⚡ {region} LIVE PROGRESS ⚡", c_main, W),
                     _box_line(f"{J.B}{c_main}Progress{J.R} [{bar}] {J.EMERALD}{J.B}{cur}/{total}{J.R}", c_main, W),
-                    _box_line(f"{J.SLATE}Time:{J.R} {J.AMBER}{elapsed:.1f}s{J.R}  {J.SLATE}│{J.R}  {J.ICE}Creating ZX IDs...{J.R}", c_main, W),
+                    _box_line(f"{J.SLATE}Time:{J.R} {J.AMBER}{elapsed:.1f}s{J.R}  {J.SLATE}│{J.R}  {J.ICE}Creating SABBIR IDs...{J.R}", c_main, W),
                     _box_bot(c_main, W),
                 ]
                 sys.stdout.write("".join(ln + "\033[K\n" for ln in frame_lines))
@@ -857,7 +857,7 @@ def _jihad_terminal_wizard():
 
     accounts = accounts[:total]
     if not accounts:
-        _jihad_err("Account creation failed!")
+        _sabbir_err("Account creation failed!")
         return [], region, clan_id
 
     if clan_id:
@@ -865,12 +865,12 @@ def _jihad_terminal_wizard():
             a["clan_id"] = str(clan_id)
     fast_creator.save_accounts(accounts)
     print()
-    _jihad_ok(f"Created {J.EMERALD}{len(accounts)}{J.ICE} {region} IDs in {J.AMBER}{time.time() - t0:.2f}s{J.ICE}!")
+    _sabbir_ok(f"Created {J.EMERALD}{len(accounts)}{J.ICE} {region} IDs in {J.AMBER}{time.time() - t0:.2f}s{J.ICE}!")
     return accounts, region, clan_id
 
 
 async def _post_create_setup(accounts: list, region: str, clan_id: Optional[str]):
-    J = _JihadTheme
+    J = _SabbirTheme
     W = _term_box_width()
     reg = str(region or "BD").upper()
     failed_join_uids = set()
@@ -882,7 +882,7 @@ async def _post_create_setup(accounts: list, region: str, clan_id: Optional[str]
         async with sem:
             ad = await br_engine.process_account_uid_pass(uid, pwd, region_hint=reg)
             if not ad or ad == "BANNED":
-                _jihad_err(f"[{idx+1}/{len(accounts)}] Login failed: {format_uid(uid)}")
+                _sabbir_err(f"[{idx+1}/{len(accounts)}] Login failed: {format_uid(uid)}")
                 failed_join_uids.add(uid)
                 return
 
@@ -894,11 +894,11 @@ async def _post_create_setup(accounts: list, region: str, clan_id: Optional[str]
             rel_ver = str(ad.get("release_version") or RELEASE_VERSION)
 
             def _profile_setup():
-                sess = _jihad_make_session()
+                sess = _sabbir_make_session()
                 try:
-                    h_ok = _jihad_auto_homer(sess, jwt, surl, rel_ver)
-                    bn_ok = _jihad_auto_banner(sess, jwt, surl, rel_ver)
-                    b_ok = _jihad_auto_bio(sess, jwt, surl, rel_ver, _JIHAD_AUTO_BIO)
+                    h_ok = _sabbir_auto_homer(sess, jwt, surl, rel_ver)
+                    bn_ok = _sabbir_auto_banner(sess, jwt, surl, rel_ver)
+                    b_ok = _sabbir_auto_bio(sess, jwt, surl, rel_ver, _SABBIR_AUTO_BIO)
                     return h_ok, bn_ok, b_ok
                 finally:
                     try:
@@ -930,14 +930,14 @@ async def _post_create_setup(accounts: list, region: str, clan_id: Optional[str]
 
 async def main():
     if "--autoload" in sys.argv:
-        _jihad_banner()
+        _sabbir_banner()
         cnt = await _load_and_start_existing_bots()
         if cnt == 0:
             print_warning("No existing accounts found to autoload.")
     else:
-        wizard_res, wiz_arg2, wiz_arg3 = await asyncio.to_thread(_jihad_terminal_wizard)
+        wizard_res, wiz_arg2, wiz_arg3 = await asyncio.to_thread(_sabbir_terminal_wizard)
         if wizard_res == "SKIP":
-            _jihad_banner()
+            _sabbir_banner()
             launch_list = [
                 (str(a["uid"]).strip(), str(a["password"]).strip(),
                  str(a.get("region") or "BD").strip().upper(),
@@ -947,17 +947,17 @@ async def main():
                 for a in wiz_arg2
             ]
         elif not wizard_res:
-            _jihad_err("No accounts were created. Exiting...")
+            _sabbir_err("No accounts were created. Exiting...")
             return
         else:
             created_accounts = wizard_res
             region = str(wiz_arg2 or "BD").upper()
             clan_id = wiz_arg3
             print()
-            _jihad_typing(" ⚡ Setting Bio, Banner, Homer & Guild Join...", 0.008, _JihadTheme.CYAN)
+            _sabbir_typing(" ⚡ Setting Bio, Banner, Homer & Guild Join...", 0.008, _SabbirTheme.CYAN)
             failed_join_uids = await _post_create_setup(created_accounts, region, clan_id)
             print()
-            _jihad_typing(f" ⚡ Setup Done! Launching {region} BR Squad Bots...", 0.008, _JihadTheme.EMERALD)
+            _sabbir_typing(f" ⚡ Setup Done! Launching {region} BR Squad Bots...", 0.008, _SabbirTheme.EMERALD)
             launch_list = [
                 (a["uid"], a["password"], region,
                  clan_id if (clan_id and str(a["uid"]) in failed_join_uids) else None,
@@ -971,7 +971,7 @@ async def main():
             "SQUAD BOOT",
             f"{len(launch_list)} Bot(s) -> {total_squads} Team(s) ({TEAM_SIZE}/team)",
             datetime.now().strftime("%H:%M:%S"),
-            _JihadTheme.CYAN,
+            _SabbirTheme.CYAN,
         )
         for idx, (uid, password, region, fallback_clan, acc_id, nick) in enumerate(launch_list):
             reg = str(region or "BD").upper()
@@ -996,7 +996,7 @@ async def main():
             bot_state.account_workers[uid] = task
             await asyncio.sleep(0.35)
 
-    print_rule("⚡ JIHAD STUDIO · ONLINE ⚡", color=_JihadTheme.VIOLET)
+    print_rule("⚡ SABBIR STUDIO · ONLINE ⚡", color=_SabbirTheme.VIOLET)
     last_active_ts = time.time()
     last_match_cnt = bot_state.matches_started + bot_state.total_matches
     try:
@@ -1052,7 +1052,7 @@ async def main():
                             )
                     last_active_ts = time.time()
     except (KeyboardInterrupt, asyncio.CancelledError):
-        print_warning("Shutting down JIHAD bots...")
+        print_warning("Shutting down SABBIR bots...")
         for t in list(bot_state.account_workers.values()):
             t.cancel()
         await asyncio.gather(*bot_state.account_workers.values(), return_exceptions=True)
@@ -1062,4 +1062,4 @@ if __name__ == "__main__":
     try:
         asyncio.run(main())
     except KeyboardInterrupt:
-        print_warning("JIHAD BR System stopped.")
+        print_warning("SABBIR BR System stopped.")
