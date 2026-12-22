@@ -70,5 +70,159 @@
     "gpu_renderer": "Mali-G52",
     "gpu_version": "OpenGL ES 3.2 v1.r38p1-01bet0-mbs2v41_0.6d20ec041e51b2f2d25dfc265586ebe8",
     "system_software": "Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)"
+  },
+  "8603243672": {
+    "unique_device_id": "Google|e87f44c5-9aea-4b97-853e-1bf48a24c7fe",
+    "client_ip": "103.191.178.178",
+    "brand": "samsung",
+    "model": "samsung SM-E135F",
+    "gpu_renderer": "Mali-G52",
+    "gpu_version": "OpenGL ES 3.2 v1.r38p1-01bet0-mbs2v41_0.6d20ec041e51b2f2d25dfc265586ebe8",
+    "system_software": "Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)"
+  },
+  "8603243846": {
+    "unique_device_id": "Google|861e0fa1-9b56-4a5f-a463-7ade8e29eef8",
+    "client_ip": "103.145.210.140",
+    "brand": "samsung",
+    "model": "samsung SM-E135F",
+    "gpu_renderer": "Mali-G52",
+    "gpu_version": "OpenGL ES 3.2 v1.r38p1-01bet0-mbs2v41_0.6d20ec041e51b2f2d25dfc265586ebe8",
+    "system_software": "Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)"
+  },
+  "8603244145": {
+    "unique_device_id": "Google|48b32346-208a-4f51-a7e4-acc7f971a57e",
+    "client_ip": "103.191.178.178",
+    "brand": "samsung",
+    "model": "samsung SM-E135F",
+    "gpu_renderer": "Mali-G52",
+    "gpu_version": "OpenGL ES 3.2 v1.r38p1-01bet0-mbs2v41_0.6d20ec041e51b2f2d25dfc265586ebe8",
+    "system_software": "Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)"
+  },
+  "8603244260": {
+    "unique_device_id": "Google|b174084c-295a-458c-a87a-d3a8867c1b08",
+    "client_ip": "103.108.144.50",
+    "brand": "samsung",
+    "model": "samsung SM-E135F",
+    "gpu_renderer": "Mali-G52",
+    "gpu_version": "OpenGL ES 3.2 v1.r38p1-01bet0-mbs2v41_0.6d20ec041e51b2f2d25dfc265586ebe8",
+    "system_software": "Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)"
+  },
+  "8603304675": {
+    "unique_device_id": "Google|ab7fdc92-d629-4394-b987-e64d5b5fa6aa",
+    "client_ip": "103.205.180.12",
+    "brand": "samsung",
+    "model": "samsung SM-E135F",
+    "gpu_renderer": "Mali-G52",
+    "gpu_version": "OpenGL ES 3.2 v1.r38p1-01bet0-mbs2v41_0.6d20ec041e51b2f2d25dfc265586ebe8",
+    "system_software": "Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)"
+  },
+  "8603304833": {
+    "unique_device_id": "Google|3eb1983d-3832-47c5-96b7-2955243534e0",
+    "client_ip": "103.191.178.178",
+    "brand": "samsung",
+    "model": "samsung SM-E135F",
+    "gpu_renderer": "Mali-G52",
+    "gpu_version": "OpenGL ES 3.2 v1.r38p1-01bet0-mbs2v41_0.6d20ec041e51b2f2d25dfc265586ebe8",
+    "system_software": "Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)"
+  },
+  "8603310142": {
+    "unique_device_id": "Google|dbc1a117-430c-4d8d-8c3a-54b7c67c8bc9",
+    "client_ip": "103.191.178.178",
+    "brand": "samsung",
+    "model": "samsung SM-E135F",
+    "gpu_renderer": "Mali-G52",
+    "gpu_version": "OpenGL ES 3.2 v1.r38p1-01bet0-mbs2v41_0.6d20ec041e51b2f2d25dfc265586ebe8",
+    "system_software": "Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)"
+  },
+  "8603557667": {
+    "unique_device_id": "Google|8d971d5c-39f7-4300-8be7-fcbd786a184f",
+    "brand": "Samsung",
+    "model": "SM-E135F",
+    "gpu_renderer": "Mali-G52",
+    "system_software": "Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)",
+    "screen_width": 1672,
+    "screen_height": 750,
+    "screen_dpi": "338",
+    "memory": 3702,
+    "processor_details": "ARMv7 VFPv3 NEON | 2002 | 8",
+    "client_ip": "103.205.180.12"
+  },
+  "8603561188": {
+    "unique_device_id": "Google|b51b4d98-bb2c-4de8-b845-cbf3e1614d9c",
+    "brand": "Samsung",
+    "model": "SM-E135F",
+    "gpu_renderer": "Mali-G52",
+    "system_software": "Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)",
+    "screen_width": 1672,
+    "screen_height": 750,
+    "screen_dpi": "338",
+    "memory": 3702,
+    "processor_details": "ARMv7 VFPv3 NEON | 2002 | 8",
+    "client_ip": "103.108.144.50"
+  },
+  "8603561092": {
+    "unique_device_id": "Google|6ef9578c-9d86-4ac3-b259-aee1494a1641",
+    "brand": "Samsung",
+    "model": "SM-E135F",
+    "gpu_renderer": "Mali-G52",
+    "system_software": "Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)",
+    "screen_width": 1672,
+    "screen_height": 750,
+    "screen_dpi": "338",
+    "memory": 3702,
+    "processor_details": "ARMv7 VFPv3 NEON | 2002 | 8",
+    "client_ip": "103.205.180.12"
+  },
+  "8603560733": {
+    "unique_device_id": "Google|1a761b03-b24c-4ac0-9dc8-5c8da90c67a4",
+    "brand": "Samsung",
+    "model": "SM-E135F",
+    "gpu_renderer": "Mali-G52",
+    "system_software": "Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)",
+    "screen_width": 1672,
+    "screen_height": 750,
+    "screen_dpi": "338",
+    "memory": 3702,
+    "processor_details": "ARMv7 VFPv3 NEON | 2002 | 8",
+    "client_ip": "103.205.180.12"
+  },
+  "8603569015": {
+    "unique_device_id": "Google|0e8f4227-97c6-4cad-9078-5114bc0179b7",
+    "brand": "Samsung",
+    "model": "SM-E135F",
+    "gpu_renderer": "Mali-G52",
+    "system_software": "Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)",
+    "screen_width": 1672,
+    "screen_height": 750,
+    "screen_dpi": "338",
+    "memory": 3702,
+    "processor_details": "ARMv7 VFPv3 NEON | 2002 | 8",
+    "client_ip": "103.145.210.140"
+  },
+  "8603569135": {
+    "unique_device_id": "Google|070b1360-ff6f-4aea-ae8b-6057ba659d58",
+    "brand": "Samsung",
+    "model": "SM-E135F",
+    "gpu_renderer": "Mali-G52",
+    "system_software": "Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)",
+    "screen_width": 1672,
+    "screen_height": 750,
+    "screen_dpi": "338",
+    "memory": 3702,
+    "processor_details": "ARMv7 VFPv3 NEON | 2002 | 8",
+    "client_ip": "103.191.179.228"
+  },
+  "8603568787": {
+    "unique_device_id": "Google|0232515e-e51a-46b0-87ba-d5e263413326",
+    "brand": "Samsung",
+    "model": "SM-E135F",
+    "gpu_renderer": "Mali-G52",
+    "system_software": "Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)",
+    "screen_width": 1672,
+    "screen_height": 750,
+    "screen_dpi": "338",
+    "memory": 3702,
+    "processor_details": "ARMv7 VFPv3 NEON | 2002 | 8",
+    "client_ip": "103.191.178.178"
   }
 }
